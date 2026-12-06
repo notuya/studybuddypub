@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>StudyBuddy - Dashboard</title></head>
+<body style="font-family: Arial; background: #f4f7f6; padding: 40px;">
+    <div style="max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+        <h2>Welcome, {{ session['username'] }}! <a href="/logout" style="float: right; font-size: 14px; color: #dc3545; text-decoration: none;">Logout</a></h2>
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+        <h3>Your Flashcard Decks</h3>
+        <ul>
+            {% for deck in decks %}
+                <li style="margin-bottom: 10px;"><a href="/deck/{{ deck['deck_id'] }}">{{ deck['deck_name'] }}</a></li>
+            {% else %}
+                <p>No decks created yet.</p>
+            {% endfor %}
+        </ul>
+        <h3 style="margin-top: 30px;">Create New Deck</h3>
+        <form action="/deck/create" method="POST">
+            <input type="text" name="deck_name" placeholder="Deck Name (e.g., History Ch 1)" required style="padding: 8px; width: 65%;">
+            <button type="submit" style="padding: 8px 15px; background: #007BFF; color: white; border: none; border-radius: 4px; cursor: pointer;">Add Deck</button>
+        </form>
+    </div>
+</body>
+</html>

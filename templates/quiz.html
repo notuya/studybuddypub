@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StudyBuddy - Quiz</title>
+    <style>
+        .hidden-card {
+            display: none;
+        }
+    </style>
+</head>
+<body style="font-family: Arial; background: #f4f7f6; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0;">
+    <div style="background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 400px; text-align: center;">
+        <p style="text-align: left;"><a href="/deck/{{ deck_id }}">&larr; Exit Quiz</a></p>
+        {% if cards %}
+            {% if index < cards|length %}
+                <div id="quiz-container">
+                    {% for card in cards %}
+                        <div class="card-item {% if loop.index0 != index %}hidden-card{% endif %}">
+                            <h3>Card {{ loop.index }} of {{ cards|length }}</h3>
+                            <div style="background: #e9ecef; padding: 30px; border-radius: 6px; margin: 20px 0; min-height: 80px; display: flex; align-items: center; justify-content: center;">
+                                <span class="card-text" data-front="{{ card['front_text'] }}" data-back="{{ card['back_text'] }}" data-flipped="false" style="font-size: 18px;">{{ card['front_text'] }}</span>
+                            </div>
+                            <button type="button" onclick="flipCard(this)" style="background: #17a2b8; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; margin-bottom: 15px;">Flip Card</button>
+
+                            <form method="POST">
+                                <input type="hidden" name="card_id" value="{{ card['card_id'] }}">
+                                <input type="hidden" name="index" value="{{ index }}">
+                                <button type="submit" name="result" value="correct" style="background: #28a745; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; margin-right: 5px;">I got it Right</button>
+                                <button type="submit" name="result" value="incorrect" style="background: #dc3545; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer;">I missed it</button>
+                            </form>
+                        </div>
+                    {% endfor %}
+                </div>
+                <script>
+                    function flipCard(button) {
+                        const cardDiv = button.closest('.card-item');
+                        const span = cardDiv.querySelector('.card-text');
+                        const isFlipped = span.getAttribute('data-flipped') === 'true';
+
+                        if (!isFlipped) {
+                            span.innerText = span.getAttribute('data-back');
+                            span.setAttribute('data-flipped', 'true');
+                        } else {
+                            span.innerText = span.getAttribute('data-front');
+                            span.setAttribute('data-flipped', 'false');
+                        }
+                    }
+                </script>
+            {% else %}
+                <h3>Quiz Complete!</h3>
+                <p>Your quiz attempts have been saved.</p>
+                <a href="/deck/{{ deck_id }}" style="display: inline-block; margin-top: 10px; background: #007bff; color: white; text-decoration: none; padding: 10px 16px; border-radius: 4px;">Back to Deck</a>
+            {% endif %}
+        {% else %}
+            <p>No cards available to quiz. Add some cards first!</p>
+        {% endif %}
+    </div>
+</body>
+</html>

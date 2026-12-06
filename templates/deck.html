@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head><title>StudyBuddy - {{ deck['deck_name'] }}</title></head>
+<body style="font-family: Arial; background: #f4f7f6; margin: 0; padding: 30px;">
+    <div style="max-width: 700px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2>{{ deck['deck_name'] }}</h2>
+            <a href="/dashboard" style="text-decoration: none; color: #007bff;">Back to Dashboard</a>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+        {% with messages = get_flashed_messages() %}{% if messages %}
+            <div style="color: green; margin-bottom: 15px;">{{ messages[0] }}</div>
+        {% endif %}{% endwith %}
+
+        <h3>Add a Flashcard</h3>
+        <form action="/deck/{{ deck['deck_id'] }}/add_card" method="POST">
+            <input type="text" name="front" placeholder="Front (Question / Term)" required style="width: 100%; padding: 8px; margin-bottom: 10px; box-sizing: border-box;">
+            <input type="text" name="back" placeholder="Back (Answer / Definition)" required style="width: 100%; padding: 8px; margin-bottom: 10px; box-sizing: border-box;">
+            <button type="submit" style="background: #28a745; color: white; border: none; padding: 10px 16px; border-radius: 4px; cursor: pointer;">Add Card</button>
+        </form>
+
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 25px 0;">
+
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3>Cards in This Deck ({{ cards|length }})</h3>
+            {% if cards %}
+                <a href="/deck/{{ deck['deck_id'] }}/quiz" style="background: #007bff; color: white; text-decoration: none; padding: 8px 14px; border-radius: 4px;">Start Quiz</a>
+            {% endif %}
+        </div>
+
+        {% if cards %}
+            <ul style="padding-left: 20px;">
+                {% for card in cards %}
+                    <li style="margin-bottom: 10px;">
+                        <strong>Q:</strong> {{ card['front_text'] }} — <strong>A:</strong> {{ card['back_text'] }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No cards in this deck yet. Add your first card above!</p>
+        {% endif %}
+    </div>
+</body>
+</html>
